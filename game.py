@@ -1,4 +1,5 @@
 import pyxel as px
+import time as tm
 class player:
     WALL_TILES=[(208,240),(224,240)]
     def __init__(self, x, y):
@@ -40,13 +41,19 @@ class app:
     def __init__(self):
         px.init(250, 190)
         px.load("game.py.pyxres")
-        self.object=object(48,48)
+        self.object=object(16,48)
         self.object2=object2(64,64)
-        self.object3=object3(32,32)
+        self.object3=object3(32,112)
         self.player=player(16,16)
+        
         px.run(self.update, self.draw)
     def update(self):
+        self.time-=1
+        if self.time==0:
+            print("Game Over") 
+            quit()
         self.player.update()
+
         self.object.update()
         self.object2.update()
         self.object3.update()
@@ -59,7 +66,7 @@ class app:
         o_x3=self.object3.x+8
         o_y3=self.object3.y+8
         next_x,next_y=self.player.x,self.player.y
-        tile=px.tilemaps(0).pget
+        # tile=px.tilemaps(0).pget
         # print(p_x,o_x,p_y,o_y)
         print(" ")
         if o_x-16<p_x<o_x+8 and o_y-8<p_y<o_y+8:
@@ -120,6 +127,7 @@ class app:
     def draw(self):
         px.cls(0)
         px.bltm(0,0,0,0,0,300,200)
+        px.text(10, 10, f"Time: {(self.time*2)//60}",0)
         self.player.draw()
         self.object.draw()
         self.object2.draw()
