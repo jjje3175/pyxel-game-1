@@ -58,6 +58,8 @@ class app:
         o_y2=self.object2.y+8
         o_x3=self.object3.x+8
         o_y3=self.object3.y+8
+        next_x,next_y=self.player.x,self.player.y
+        tile=px.tilemaps(0).pget
         # print(p_x,o_x,p_y,o_y)
         print(" ")
         if o_x-16<p_x<o_x+8 and o_y-8<p_y<o_y+8:
