@@ -1,5 +1,6 @@
 import pyxel as px
 class player:
+    WALL_TILES=[(208,240),(224,240)]
     def __init__(self, x, y):
         self.x,self.y=x,y
         self.w,self.h=8,8
@@ -21,42 +22,104 @@ class object:
         pass
     def draw(self):
         px.blt(self.x,self.y,0,0,0,16,16,7)
-
+class object2:
+    def __init__(self,x,y):
+        self.x,self.y=x,y
+    def update(self):
+        pass
+    def draw(self):
+        px.blt(self.x,self.y,0,0,0,16,16,7)
+class object3:
+    def __init__(self,x,y):
+        self.x,self.y=x,y
+    def update(self):
+        pass
+    def draw(self):
+        px.blt(self.x,self.y,0,0,0,16,16,7)
 class app:
     def __init__(self):
         px.init(250, 190)
         px.load("game.py.pyxres")
         self.object=object(48,48)
+        self.object2=object2(64,64)
+        self.object3=object3(32,32)
         self.player=player(16,16)
         px.run(self.update, self.draw)
     def update(self):
         self.player.update()
         self.object.update()
+        self.object2.update()
+        self.object3.update()
         p_x=self.player.x+8
         p_y=self.player.y+8
         o_x=self.object.x+8
         o_y=self.object.y+8
+        o_x2=self.object2.x+8
+        o_y2=self.object2.y+8
+        o_x3=self.object3.x+8
+        o_y3=self.object3.y+8
         # print(p_x,o_x,p_y,o_y)
         print(" ")
-        if o_x-32<p_x<o_x+16 and o_y-16<p_y<o_y+16:
+        if o_x-16<p_x<o_x+8 and o_y-8<p_y<o_y+8:
             if px.btnp(px.KEY_RIGHT):
                 self.object.x+=16
                 print("←")
-        if o_x-16<p_x<o_x+32 and o_y-16<p_y<o_y+16:            
+        if o_x-8<p_x<o_x+16 and o_y-8<p_y<o_y+8:            
             if px.btnp(px.KEY_LEFT):
                 self.object.x-=16
                 print("→")
-        if o_x-16<p_x<o_x+16 and o_y-32<p_y<o_y+16:            
+        if o_x-8<p_x<o_x+8 and o_y-16<p_y<o_y+8:            
             if px.btnp(px.KEY_DOWN):
                 self.object.y+=16 
                 print("↑")      
-        if o_x-16<p_x<o_x+16 and o_y-16<p_y<o_y+32:            
+        if o_x-8<p_x<o_x+8 and o_y-8<p_y<o_y+16:            
             if px.btnp(px.KEY_UP):
                 self.object.y-=16
                 print("↓")
+
+
+
+        if o_x2-16<p_x<o_x2+8 and o_y2-8<p_y<o_y2+8:
+            if px.btnp(px.KEY_RIGHT):
+                self.object2.x+=16
+                print("←")
+        if o_x2-8<p_x<o_x2+16 and o_y2-8<p_y<o_y2+8:            
+            if px.btnp(px.KEY_LEFT):
+                self.object2.x-=16
+                print("→")
+        if o_x2-8<p_x<o_x2+8 and o_y2-16<p_y<o_y2+8:            
+            if px.btnp(px.KEY_DOWN):
+                self.object2.y+=16 
+                print("↑")      
+        if o_x2-8<p_x<o_x2+8 and o_y2-8<p_y<o_y2+16:            
+            if px.btnp(px.KEY_UP):
+                self.object2.y-=16
+                print("↓")
+
+
+
+        if o_x3-16<p_x<o_x3+8 and o_y3-8<p_y<o_y3+8:
+            if px.btnp(px.KEY_RIGHT):
+                self.object3.x+=16
+                print("←")
+        if o_x3-8<p_x<o_x3+16 and o_y3-8<p_y<o_y3+8:            
+            if px.btnp(px.KEY_LEFT):
+                self.object3.x-=16
+                print("→")
+        if o_x3-8<p_x<o_x3+8 and o_y3-16<p_y<o_y3+8:            
+            if px.btnp(px.KEY_DOWN):
+                self.object3.y+=16 
+                print("↑")      
+        if o_x3-8<p_x<o_x3+8 and o_y3-8<p_y<o_y3+16:            
+            if px.btnp(px.KEY_UP):
+                self.object3.y-=16
+                print("↓")
+
     def draw(self):
         px.cls(0)
         px.bltm(0,0,0,0,0,300,200)
         self.player.draw()
         self.object.draw()
+        self.object2.draw()
+        self.object3.draw()
 app()
