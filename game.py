@@ -39,21 +39,21 @@ class app:
         # print(p_x,o_x,p_y,o_y)
         print(" ")
         if o_x-32<p_x<o_x+16 and o_y-16<p_y<o_y+16:
-            print("←")
             if px.btnp(px.KEY_RIGHT):
-                o_x+=16
-        if o_x-16<p_x<o_x+32 and o_y-16<p_y<o_y+16:
-            print("→")
+                self.object.x+=16
+                print("←")
+        if o_x-16<p_x<o_x+32 and o_y-16<p_y<o_y+16:            
             if px.btnp(px.KEY_LEFT):
-                o_x-=16
-        if o_x-16<p_x<o_x+16 and o_y-32<p_y<o_y+16:
-            print("↑")
+                self.object.x-=16
+                print("→")
+        if o_x-16<p_x<o_x+16 and o_y-32<p_y<o_y+16:            
             if px.btnp(px.KEY_DOWN):
-                o_y+=16       
-        if o_x-16<p_x<o_x+16 and o_y-16<p_y<o_y+32:
-            print("↓")
+                self.object.y+=16 
+                print("↑")      
+        if o_x-16<p_x<o_x+16 and o_y-16<p_y<o_y+32:            
             if px.btnp(px.KEY_UP):
-                o_y-=16
+                self.object.y-=16
+                print("↓")
     def draw(self):
         px.cls(0)
         px.bltm(0,0,0,0,0,300,200)
