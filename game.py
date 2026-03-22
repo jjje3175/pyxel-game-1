@@ -45,7 +45,7 @@ class app:
         self.object2=object2(64,64)
         self.object3=object3(32,112)
         self.player=player(16,16)
-        
+        self.time=30*30
         px.run(self.update, self.draw)
     def update(self):
         self.time-=1
@@ -53,7 +53,6 @@ class app:
             print("Game Over") 
             quit()
         self.player.update()
-
         self.object.update()
         self.object2.update()
         self.object3.update()
